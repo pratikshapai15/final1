@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnZ - Story-based Learning</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Story-based Learning 📖</h1>
+  <p>Enjoy learning through stories!</p>
+  <button id="themeToggle">Toggle Theme</button>
+</header>
+
+<main class="grid-container">
+  <div class="card" data-message="Adventure awaits! 🌟">
+    <h3>The Magical Forest</h3>
+    <button onclick="startStory('The Magical Forest')">Read Story</button>
+  </div>
+  <div class="card" data-message="Learn with fun! ✨">
+    <h3>The Time Traveler</h3>
+    <button onclick="startStory('The Time Traveler')">Read Story</button>
+  </div>
+  <div class="card" data-message="Explore and enjoy! 🎉">
+    <h3>Journey to Space</h3>
+    <button onclick="startStory('Journey to Space')">Read Story</button>
+  </div>
+</main>
+
+<div class="popup" id="popup"><p id="popupMessage"></p></div>
+
+<footer>
+  <p>Made with 💜 by LearnZ</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+function startStory(title){
+  const popup = document.getElementById('popup');
+  const msg = document.getElementById('popupMessage');
+  msg.textContent = `Opening story: ${title}`;
+  popup.style.display = 'block';
+  setTimeout(()=> popup.style.display='none', 2000);
+}
+</script>
+</body>
+</html>

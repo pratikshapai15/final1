@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnZ - Login</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Login/Signup Specific Styles */
+  .auth-container {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    margin: 4rem auto;
+    background: rgba(255,255,255,0.25);
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .auth-container.pop {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px 15px rgba(200,180,255,0.8);
+    background: rgba(255,255,255,0.6);
+  }
+  input {
+    width: 80%;
+    padding: 0.8rem;
+    margin: 0.8rem 0;
+    border-radius: 15px;
+    border: none;
+    font-size: 1rem;
+  }
+  button.auth-btn {
+    padding: 0.8rem 2rem;
+    border-radius: 20px;
+    border: none;
+    background: var(--accent2);
+    color: var(--text);
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.3s ease;
+    margin-top: 1rem;
+  }
+  button.auth-btn:hover {
+    transform: scale(1.05);
+    background: var(--accent1);
+  }
+  .auth-link {
+    margin-top: 1rem;
+    display: block;
+    color: var(--text);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>LearnZ Login</h1>
+  <button id="themeToggle">Toggle Theme</button>
+</header>
+
+<main>
+  <div class="auth-container" id="loginContainer">
+    <input type="email" placeholder="Email" id="loginEmail">
+    <input type="password" placeholder="Password" id="loginPassword">
+    <button class="auth-btn" id="loginBtn">Login</button>
+    
+    <span onclick="window.location.href='signup.html'">Don't have an account? Sign Up</span>
+
+  </div>
+</main>
+
+<div class="popup" id="popup"><p id="popupMessage"></p></div>
+
+<script src="script.js"></script>
+<script>
+const loginContainer = document.getElementById('loginContainer');
+const popup = document.getElementById('popup');
+const popupMessage = document.getElementById('popupMessage');
+
+
+document.getElementById('loginBtn').addEventListener('click', () => {
+  loginContainer.classList.add('pop');
+  popupMessage.textContent = "Logged in successfully! 🚀";
+  popup.style.display = 'block';
+  setTimeout(()=>{
+    popup.style.display='none';
+    loginContainer.classList.remove('pop');
+    window.location.href = 'index.html'; // Redirect to class selection
+  }, 2000);
+});
+
+
+document.getElementById('loginBtn').addEventListener('click', () => {
+  loginContainer.classList.add('pop');
+  popupMessage.textContent = "Logged in successfully! 🚀";
+  popup.style.display = 'block';
+  setTimeout(()=>{ popup.style.display='none'; loginContainer.classList.remove('pop'); }, 2000);
+});
+
+function goToSignup(){
+  window.location.href = 'signup.html';
+}
+</script>
+</body>
+</html>

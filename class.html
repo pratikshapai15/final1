@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnZ - Subjects</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 id="classTitle">Class</h1>
+  <p>Select a subject to continue learning!</p>
+  <button id="themeToggle">Toggle Theme</button>
+</header>
+
+<main class="grid-container" id="subjectsContainer"></main>
+
+<footer>
+  <p>Made with 💜 by LearnZ</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+const subjectsByClass = {1:['Math','English','Science'],2:['Math','English','Science'],3:['Math','English','Science'],4:['Math','English','Science','History'],5:['Math','English','Science','History','Geography'],6:['Math','English','Physics','Chemistry','Biology'],7:['Math','English','Physics','Chemistry','Biology','History'],8:['Math','English','Physics','Chemistry','Biology','History','Geography'],9:['Math','English','Physics','Chemistry','Biology','History','Geography','Computer'],10:['Math','English','Physics','Chemistry','Biology','History','Geography','Computer'],11:['Math','Physics','Chemistry','Biology','English','Computer'],12:['Math','Physics','Chemistry','Biology','English','Computer']};
+
+const urlParams=new URLSearchParams(window.location.search);
+const classNumber=urlParams.get('class');
+document.getElementById('classTitle').textContent=`Class ${classNumber}`;
+
+const container=document.getElementById('subjectsContainer');
+const subjects=subjectsByClass[classNumber]||[];
+subjects.forEach(subject=>{
+  const div=document.createElement('div');
+  div.className='class-card';
+  div.innerHTML=`<button onclick="goToDashboard('${subject}')">${subject}</button>`;
+  container.appendChild(div);
+});
+
+function goToDashboard(subject){ window.location.href=`dashboard.html?class=${classNumber}&subject=${subject}`; }
+</script>
+</body>
+</html>

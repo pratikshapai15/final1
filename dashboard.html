@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnZ - Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1 id="headerClass">Dashboard</h1>
+<p>Interactive learning, streaks & rewards!</p>
+<button id="themeToggle">Toggle Theme</button>
+</header>
+
+<main class="grid-container">
+  <div class="card" data-message="Stay punctual! 💪"><h3>Daily Class Notifications</h3><button>View Schedule</button></div>
+  <div class="card" data-message="Progress every day! 📈"><h3>Performance Updates</h3><button>See Progress</button></div>
+  <div class="card" data-message="Stories make learning fun! 📖"><h3>Story-based Learning</h3><a href="story.html"><button>Start Learning</button></a></div>
+  <div class="card streak-card" id="streakCard" data-message="Keep your streak alive! 🔥"><h3>Streaks & Rewards</h3><p>Current Streak: <span id="streakCount">0</span> days</p><button>Check Streaks</button><div class="ripple"></div></div>
+</main>
+
+<div class="popup" id="popup"><p id="popupMessage"></p></div>
+<canvas id="confetti"></canvas>
+
+<footer>
+<p>Made with 💜 by LearnZ</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+const params=new URLSearchParams(window.location.search);
+const cls=params.get('class');
+const subj=params.get('subject');
+document.getElementById('headerClass').textContent=`Class ${cls} - ${subj}`;
+</script>
+</body>
+</html>

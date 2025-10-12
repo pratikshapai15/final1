@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnZ - Sign Up</title>
+<link rel="stylesheet" href="style.css">
+<a href = 'index.html'></a>;
+
+<style>
+  /* Reuse auth-container style */
+  .auth-container {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    margin: 4rem auto;
+    background: rgba(255,255,255,0.25);
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .auth-container.pop {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px 15px rgba(200,180,255,0.8);
+    background: rgba(255,255,255,0.6);
+  }
+  input {
+    width: 80%;
+    padding: 0.8rem;
+    margin: 0.8rem 0;
+    border-radius: 15px;
+    border: none;
+    font-size: 1rem;
+  }
+  button.auth-btn {
+    padding: 0.8rem 2rem;
+    border-radius: 20px;
+    border: none;
+    background: var(--accent2);
+    color: var(--text);
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.3s ease;
+    margin-top: 1rem;
+  }
+  button.auth-btn:hover {
+    transform: scale(1.05);
+    background: var(--accent1);
+  }
+  .auth-link {
+    margin-top: 1rem;
+    display: block;
+    color: var(--text);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>LearnZ Sign Up</h1>
+  <button id="themeToggle">Toggle Theme</button>
+</header>
+
+<main>
+  <div class="auth-container" id="signupContainer">
+    <input type="text" placeholder="Name" id="signupName">
+    <input type="email" placeholder="Email" id="signupEmail">
+    <input type="password" placeholder="Password" id="signupPassword">
+    <button class="auth-btn" id="signupBtn">Sign Up</button>
+    
+    <span onclick="window.location.href='login.html'">Already have an account? Login</span>
+
+  </div>
+</main>
+
+<div class="popup" id="popup"><p id="popupMessage"></p></div>
+
+<script src="script.js"></script>
+<script>
+const signupContainer = document.getElementById('signupContainer');
+const popup = document.getElementById('popup');
+const popupMessage = document.getElementById('popupMessage');
+
+
+document.getElementById('signupBtn').addEventListener('click', () => {
+  signupContainer.classList.add('pop');
+  popupMessage.textContent = "Account created successfully! 🎉";
+  popup.style.display = 'block';
+  setTimeout(()=>{
+    popup.style.display='none';
+    signupContainer.classList.remove('pop');
+    window.location.href = 'login.html'; // Redirect to login
+  }, 2000);
+});
+
+
+document.getElementById('signupBtn').addEventListener('click', () => {
+  signupContainer.classList.add('pop');
+  popupMessage.textContent = "Account created successfully! 🎉";
+  popup.style.display = 'block';
+  setTimeout(()=>{ popup.style.display='none'; signupContainer.classList.remove('pop'); }, 2000);
+});
+
+function goToLogin(){
+  window.location.href = 'login.html';
+}
+</script>
+</body>
+</html>

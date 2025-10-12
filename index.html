@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnZ - Classes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>LearnZ 📚</h1>
+  <p>Select your class to start learning!</p>
+  <button id="themeToggle">Toggle Theme</button>
+</header>
+
+<main class="grid-container">
+  <div class="class-card"><button onclick="goToClass(1)">Class 1</button></div>
+  <div class="class-card"><button onclick="goToClass(2)">Class 2</button></div>
+  <div class="class-card"><button onclick="goToClass(3)">Class 3</button></div>
+  <div class="class-card"><button onclick="goToClass(4)">Class 4</button></div>
+  <div class="class-card"><button onclick="goToClass(5)">Class 5</button></div>
+  <div class="class-card"><button onclick="goToClass(6)">Class 6</button></div>
+  <div class="class-card"><button onclick="goToClass(7)">Class 7</button></div>
+  <div class="class-card"><button onclick="goToClass(8)">Class 8</button></div>
+  <div class="class-card"><button onclick="goToClass(9)">Class 9</button></div>
+  <div class="class-card"><button onclick="goToClass(10)">Class 10</button></div>
+  <div class="class-card"><button onclick="goToClass(11)">Class 11</button></div>
+  <div class="class-card"><button onclick="goToClass(12)">Class 12</button></div>
+</main>
+
+<footer>
+  <p>Made with 💜 by LearnZ</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+function goToClass(num){ 
+  window.location.href = `class.html?class=${num}`; 
+}
+</script>
+</body>
+</html>

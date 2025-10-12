@@ -1,0 +1,175 @@
+/* =================== Theme Variables =================== */
+:root {
+    --purple: #C5ADC5;
+    --blue: #B2B5E0;
+    --white: #ffffff;
+    --text: #2f2f2f;
+    --accent1: #f4b6c2;
+    --accent2: #a6dcef;
+    --accent3: #d8c9f0;
+    --background: linear-gradient(135deg, var(--purple), var(--blue));
+  }
+  
+  /* Dark theme override */
+  body.dark {
+    --purple: #4B3B4E;
+    --blue: #5A5F8A;
+    --white: #1e1e1e;
+    --text: #f0f0f0;
+    --accent1: #7c5fa0;
+    --accent2: #6fa0cf;
+    --accent3: #9a79c4;
+    --background: linear-gradient(135deg, var(--purple), var(--blue));
+  }
+  
+  /* =================== Body & General =================== */
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    transition: all 0.3s ease;
+  }
+  
+  header {
+    text-align: center;
+    padding: 2rem 1rem;
+    position: relative;
+  }
+  
+  h1 {
+    margin: 0;
+    font-size: 2.5rem;
+  }
+  
+  p {
+    font-size: 1.1rem;
+  }
+  
+  /* Theme Toggle Button */
+  #themeToggle {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    background: var(--accent3);
+    color: var(--text);
+    font-weight: bold;
+    transition: all 0.3s ease;
+  }
+  
+  #themeToggle:hover {
+    transform: scale(1.05);
+  }
+  
+  /* =================== Grid / Cards =================== */
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+    padding: 2rem;
+  }
+  
+  .class-card, .card {
+    background: rgba(255,255,255,0.25);
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+  }
+  
+  .card h3, .class-card button {
+    margin-bottom: 0.8rem;
+  }
+  
+  button {
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 15px;
+    background: var(--accent2);
+    color: var(--text);
+    font-weight: bold;
+    transition: transform 0.2s ease, background 0.3s ease;
+  }
+  
+  button:hover {
+    transform: scale(1.05);
+    background: var(--accent1);
+  }
+  
+  /* =================== Pop Effect =================== */
+  .card.pop {
+    transform: scale(1.15);
+    box-shadow: 0 0 35px 12px rgba(200,180,255,0.8);
+    background: rgba(255,255,255,0.6);
+  }
+  
+  /* =================== Ripple Effect (Streak Card) =================== */
+  .streak-card .ripple {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 20px; height: 20px;
+    background: rgba(200,180,255,0.5);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  .streak-card.ripple-animate .ripple {
+    animation: rippleEffect 0.7s forwards;
+  }
+  
+  @keyframes rippleEffect {
+    0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.8; }
+    50% { transform: translate(-50%, -50%) scale(1.8); opacity: 0.5; }
+    100% { transform: translate(-50%, -50%) scale(3); opacity: 0; }
+  }
+  
+  /* =================== Popup =================== */
+  .popup {
+    display: none;
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    color: #2f2f2f;
+    padding: 1rem 2rem;
+    border-radius: 20px;
+    font-weight: 600;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    animation: fadeIn 0.3s ease;
+    z-index: 100;
+  }
+  
+  @keyframes fadeIn {
+    0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+    100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  }
+  
+  /* =================== Footer =================== */
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.9rem;
+    background: rgba(255,255,255,0.15);
+    margin-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.2);
+  }
+  
+  /* =================== Responsive =================== */
+  @media(max-width:600px){
+    .grid-container {
+      grid-template-columns: repeat(auto-fit, minmax(140px,1fr));
+      padding: 1rem;
+    }
+  }
+  
